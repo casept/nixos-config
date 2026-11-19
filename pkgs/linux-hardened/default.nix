@@ -4,9 +4,9 @@ let
   linux_hardened = pkgs.callPackage
     ({ fetchFromGitHub, buildLinux, ... }:
       buildLinux rec {
-        version = "6.18.56-hardened1";
+        version = "6.18.64-hardened1";
         extraMeta.branch = "6.18";
-        hash = "sha256-4ukfbpRiAzPwEnXyYIBd1c+Hs3y6m6u7agEs3Pcwols=";
+        hash = "sha256-dmZEVAfLNmPKc6bSnoCv4QNfZroxAe3ECKWmrIygOtM=";
         src = fetchFromGitHub {
           inherit hash;
           owner = "anthraxx";
