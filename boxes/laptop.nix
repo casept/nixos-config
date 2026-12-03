@@ -90,11 +90,9 @@
     ];
   };
 
-  # Remember user credentials.
-  # Not handled by impermanence: NixOS' user activation replaces /etc/shadow via
-  # rename(), which fails on a bind-mounted file.
-  environment.etc."shadow" = { source = "/persist/etc/shadow"; };
-  environment.etc."shadow-" = { source = "/persist/etc/shadow-"; };
+  users.mutableUsers = false;
+  users.users.root.hashedPassword = "!";
+  users.users.casept.hashedPasswordFile = "/persist/passwords/casept";
 
   # Remember SSH host keys
   services.openssh = {
