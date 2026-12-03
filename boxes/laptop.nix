@@ -86,6 +86,7 @@
     ];
     files = [
       "/etc/machine-id"
+      "/var/lib/systemd/credential.secret"
     ];
   };
 
