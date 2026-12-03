@@ -83,6 +83,7 @@
       { directory = "/var/lib/containers"; mode = "0700"; }
       "/var/lib/libvirt"
       "/var/lib/flatpak"
+      { directory = "/var/lib/tailscale"; mode = "0700"; }
     ];
     files = [
       "/etc/machine-id"
@@ -93,6 +94,8 @@
   users.mutableUsers = false;
   users.users.root.hashedPassword = "!";
   users.users.casept.hashedPasswordFile = "/persist/passwords/casept";
+
+  services.tailscale.extraSetFlags = [ "--operator=casept" ];
 
   # Remember SSH host keys
   services.openssh = {
