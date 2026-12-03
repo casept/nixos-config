@@ -17,7 +17,8 @@
   environment.systemPackages = with pkgs; [
     # Backup
     rclone
-    unstable.rustic
+    restic
+    resticprofile
   ];
 
   # Enable zsh properly

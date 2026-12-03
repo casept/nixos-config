@@ -41,7 +41,8 @@
     waypipe
     # Desktop backup
     rclone
-    unstable.rustic
+    restic
+    resticprofile
     mosh
     sshuttle
     # The service doesn't put the client into PATH
