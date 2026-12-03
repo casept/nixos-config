@@ -12,7 +12,6 @@
 
   # To reduce risk of OOM
   nix.settings.max-jobs = lib.mkDefault 1;
-  powerManagement.cpuFreqGovernor = lib.mkDefault "conservative";
 
   # Firmware updates
   services.fwupd.enable = true;

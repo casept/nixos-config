@@ -14,7 +14,7 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  nix.settings.max-jobs = lib.mkDefault 12;
+  nix.settings.max-jobs = lib.mkDefault 28;
   powerManagement.cpuFreqGovernor = lib.mkDefault "ondemand";
 
   # Firmware updates
