@@ -17,6 +17,11 @@
     # Used by the dev shell
     flake-utils.url = "github:numtide/flake-utils";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs.nixpkgs.follows = "";
+      inputs.home-manager.follows = "";
+    };
     nixos-generators = {
       url = "github:nix-community/nixos-generators";
       flake = false;
@@ -41,6 +46,7 @@
     , home-manager
     , comma
     , nix-flatpak
+    , impermanence
     , vpn-confinement
     , opencode
     , hister
@@ -75,6 +81,7 @@
               # These should be imported in the hardware/role modules, but that causes infinite recursion
               home-manager.nixosModules.home-manager
               nixos-hardware.nixosModules.lenovo-thinkpad-t14-amd-gen1
+              impermanence.nixosModules.impermanence
 
               nix-flatpak.nixosModules.nix-flatpak
 

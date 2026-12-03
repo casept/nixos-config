@@ -17,13 +17,17 @@
   boot.loader.systemd-boot.editor = false;
 
   networking.hostName = "laptop";
-  networking.hostId = "8aa2b679";
+  networking.hostId = "dee1e291";
+
+  # So I can keep using old podman containers
+  users.users.casept.subUidRanges = lib.mkForce [{ startUid = 524288; count = 65536; }];
+  users.users.casept.subGidRanges = lib.mkForce [{ startGid = 524288; count = 65536; }];
 
   # See https://grahamc.com/blog/erase-your-darlings for rationale behind this setup
 
   # / is wiped on every boot to keep unmanaged state under control
   fileSystems."/" = {
-    device = "rpool/expendable/wipedonboot";
+    device = "zroot/expendable/wipedonboot";
     fsType = "zfs";
   };
   boot.initrd.systemd.services.rollback-root = {
@@ -33,61 +37,63 @@
     before = [ "sysroot.mount" ];
     unitConfig.DefaultDependencies = "no";
     serviceConfig.Type = "oneshot";
-    script = "zfs rollback -r rpool/expendable/wipedonboot@blank";
+    script = "zfs rollback -r zroot/expendable/wipedonboot@blank";
   };
 
   fileSystems."/nix" = {
-    device = "rpool/expendable/nix";
+    device = "zroot/expendable/nix";
     fsType = "zfs";
+    neededForBoot = true;
   };
 
   # This is where precious system state outside /home is stored
   fileSystems."/persist" = {
-    device = "rpool/precious/systempersist";
+    device = "zroot/precious/systempersist";
     fsType = "zfs";
+    neededForBoot = true;
   };
 
   fileSystems."/home" = {
-    device = "rpool/precious/home";
+    device = "zroot/precious/home";
     fsType = "zfs";
+    neededForBoot = true;
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/541E-6256";
+    device = "/dev/disk/by-uuid/BE8C-C84E";
     fsType = "vfat";
+    neededForBoot = true;
+    options = [ "fmask=0077" "dmask=0077" "defaults" ];
   };
 
-  # Remember connected networks and their creds
-  environment.etc."NetworkManager/system-connections" = {
-    source = "/persist/etc/NetworkManager/system-connections/";
+  environment.persistence."/persist" = {
+    hideMounts = true;
+    directories = [
+      "/etc/NetworkManager/system-connections"
+      "/etc/nixos"
+      # Bluetooth pairings
+      "/var/lib/bluetooth"
+      # upower histograms for battery life prediction
+      "/var/lib/upower"
+      # UID/GID allocations, so file ownership stays stable across boots
+      "/var/lib/nixos"
+      { directory = "/root"; mode = "0700"; }
+      "/var/log"
+      "/var/lib/systemd/timers"
+      { directory = "/var/lib/containers"; mode = "0700"; }
+      "/var/lib/libvirt"
+      "/var/lib/flatpak"
+    ];
+    files = [
+      "/etc/machine-id"
+    ];
   };
 
-  # Remember Mullvad credentials and config
-  environment.etc."mullvad-vpn" = { source = "/persist/etc/mullvad-vpn/"; };
-
-  # Remember NixOS configuration
-  environment.etc."nixos" = { source = "/persist/etc/nixos/"; };
-
-  # Remember user credentials
+  # Remember user credentials.
+  # Not handled by impermanence: NixOS' user activation replaces /etc/shadow via
+  # rename(), which fails on a bind-mounted file.
   environment.etc."shadow" = { source = "/persist/etc/shadow"; };
   environment.etc."shadow-" = { source = "/persist/etc/shadow-"; };
-
-  # For services where state location can't be changed in the config, we use symlinks
-  systemd.tmpfiles.rules = [
-    # Remember Bluetooth pairings
-    "L /var/lib/bluetooth - - - - /persist/var/lib/bluetooth"
-    # TODO: Upower doesn't seem to like the symlink, reenable once I figure out a fix
-    # Remember upower histograms for battery life prediction
-    # "L /var/lib/upower - - - - /persist/var/lib/upower"
-    # Remember LXD containers
-    "L /var/lib/lxd - - - - /persist/var/lib/lxd"
-    # Remember docker containers
-    "L /var/lib/docker - - - - /persist/var/lib/docker"
-    # Remember root's home (needed to keep system channels)
-    "L /root - - - - /persist/root"
-    # Remember users who completed the sudo lecture so it doesn't repeat after every boot
-    "L /var/db/sudo/lectured - - - - /persist/var/db/sudo/lectured"
-  ];
 
   # Remember SSH host keys
   services.openssh = {
@@ -107,8 +113,6 @@
   # Needed so that nixos-hardware enables CPU microcode updates
   hardware.enableRedistributableFirmware = true;
 
-  # Add ZFS support
-  boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
   boot.zfs.requestEncryptionCredentials = true;
   # ZFS services
@@ -120,9 +124,5 @@
   services.zfs.trim.enable = true;
   systemd.services.zpool-trim.unitConfig.ConditionACPower = true;
 
-  # Allegedly, ZFS does not like the kernel scheduler messing with it
-  # TODO: Research how to set this only for /dev/nmvme0n1p2
-  boot.kernelParams = [ "elevator=none" ];
-
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.callPackage ../pkgs/linux-hardened { };
 }
