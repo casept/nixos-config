@@ -39,9 +39,6 @@
   services.zfs.autoScrub.interval = "monthly"; # Tank is slow
   services.zfs.trim.enable = true;
 
-  # Allegedly, ZFS does not like the kernel scheduler messing with it
-  boot.kernelParams = [ "elevator=none" ];
-
   boot.kernelPackages = pkgs.callPackage ../pkgs/linux-hardened { };
 
   # Host-specific networking config
