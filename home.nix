@@ -39,6 +39,18 @@
     package = pkgs.unstable.vscode.fhs;
   };
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    # Handled by dotfiles
+    enableZshIntegration = false;
+    enableBashIntegration = false;
+    config.global = {
+      load_dotenv = true;
+      strict_env = true;
+    };
+  };
+
   # Enable native Wayland support
   home.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -56,7 +68,6 @@
     atuin
     cloudflared
     starship
-    direnv
     ripgrep
     ripgrep-all
     fzf
