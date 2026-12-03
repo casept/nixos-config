@@ -4,7 +4,7 @@
   inputs = {
     # Used by the core system config
     # TODO: Switch to nixos-26.11 once out
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
     opencode.url = "github:anomalyco/opencode/bf544cd419c5f17535c0d5af929f7ecd41188320";
@@ -24,8 +24,7 @@
 
     # Used by home-manager
     home-manager = {
-      # TODO: Switch once release-26.11 branch exists
-      url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     comma = {
