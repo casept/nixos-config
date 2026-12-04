@@ -146,7 +146,7 @@ in
     dockerSocket.enable = true;
   };
 
-  environment.systemPackages = with pkgs; [ distrobox gnome-boxes ];
+  environment.systemPackages = with pkgs; [ autossh distrobox gnome-boxes ];
 
   # Creating images for funky architectures
   boot.binfmt.emulatedSystems = [
