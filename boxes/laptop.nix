@@ -115,5 +115,10 @@
   services.zfs.trim.enable = true;
   systemd.services.zpool-trim.unitConfig.ConditionACPower = true;
 
+  zramSwap = {
+    enable = true;
+    memoryPercent = 100;
+  };
+
   boot.kernelPackages = pkgs.callPackage ../pkgs/linux-hardened { };
 }
