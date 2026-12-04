@@ -136,6 +136,7 @@
     opencode
 
     # Misc
+    bubblewrap
     tio
     wl-clipboard
   ];
