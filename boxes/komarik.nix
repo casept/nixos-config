@@ -15,9 +15,6 @@
   networking.hostName = "komarik";
   networking.hostId = "ef3d24fd";
 
-  # Needed so that nixos-hardware enables CPU microcode updates
-  hardware.enableRedistributableFirmware = true;
-
   # Configure filesystems
   boot.initrd.luks.devices.cryptroot.device = "/dev/disk/by-uuid/4f171c5e-306d-4752-bd4b-7ec20b2a7a2b";
   fileSystems =
@@ -49,8 +46,6 @@
       };
     };
 
-  # Add BTRFS support
-  boot.supportedFilesystems = [ "btrfs" ];
   # BTRFS scrubbing, but only on AC power
   services.btrfs.autoScrub = {
     enable = true;

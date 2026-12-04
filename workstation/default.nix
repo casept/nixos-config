@@ -1,4 +1,4 @@
-{ pkgs, hardware, home-manager, systemd, ... }: {
+{ pkgs, ... }: {
   services.openssh.enable = true;
   services.openssh.settings.X11Forwarding = true;
   services.openssh.settings.PasswordAuthentication = false;
@@ -37,7 +37,6 @@
   environment.systemPackages = with pkgs; [
     btrfs-assistant
     openconnect
-    bleachbit
     waypipe
     # Desktop backup
     rclone
@@ -71,13 +70,11 @@
     isNormalUser = true;
     extraGroups = [
       "wheel"
-      "plugdev"
       "lp"
       "scanner"
       "libvirtd"
       "podman"
       "video"
-      "rfkill"
       "wireshark"
     ];
 

@@ -1,12 +1,4 @@
-{ pkgs
-, lib
-, nixpkgs
-, nixpkgs-unstable
-, nixos-hardware
-, home-manager
-, comma
-, ...
-}: {
+{ pkgs, lib, ... }: {
 
   imports = [ ../workstation ../builders.nix ../hardware/t14.nix ];
 
@@ -104,16 +96,8 @@
         path = "/persist/etc/ssh/ssh_host_ed25519_key";
         type = "ed25519";
       }
-      {
-        path = "/persist/etc/ssh/ssh_host_rsa_key";
-        type = "rsa";
-        bits = 4096;
-      }
     ];
   };
-
-  # Needed so that nixos-hardware enables CPU microcode updates
-  hardware.enableRedistributableFirmware = true;
 
   boot.zfs.forceImportRoot = false;
   boot.zfs.requestEncryptionCredentials = true;

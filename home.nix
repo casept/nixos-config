@@ -103,12 +103,10 @@
     patchelf
     cachix
     nix-tree
-    #comma
 
     # Games
     prismlauncher
-    wine
-    (lib.lowPrio wineWow64Packages.full)
+    wineWow64Packages.full
     steam-run
 
     # Note-taking

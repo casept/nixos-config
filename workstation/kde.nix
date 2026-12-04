@@ -1,4 +1,4 @@
-{ environment, lib, pkgs, services, ... }:
+{ lib, pkgs, ... }:
 let
   hardeningBase = {
     NoNewPrivileges = true;

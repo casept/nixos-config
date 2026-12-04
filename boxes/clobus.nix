@@ -26,9 +26,6 @@
     linkConfig.WakeOnLan = "magic";
   };
 
-  # Needed so that nixos-hardware enables CPU microcode updates
-  hardware.enableRedistributableFirmware = true;
-
   # Configure filesystems
   boot.initrd.luks.devices.cryptroot = {
     device = "/dev/disk/by-uuid/a577451b-e824-47c9-a2f0-5bb611c02c67";
@@ -59,7 +56,7 @@
       };
     };
 
-  boot.supportedFilesystems = [ "btrfs" "zfs" ];
+  boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
 
   boot.tmp.useTmpfs = true;

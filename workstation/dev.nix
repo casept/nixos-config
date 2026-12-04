@@ -1,4 +1,4 @@
-{ config, environment, pkgs, lib, ... }:
+{ pkgs, ... }:
 
 let
   glasgow-master = pkgs.callPackage ../pkgs/glasgow-master {

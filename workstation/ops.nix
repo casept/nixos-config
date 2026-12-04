@@ -163,5 +163,4 @@ in
     enable = true;
     package = pkgs.wireshark;
   };
-  # services.geoipupdate.enable = true;
 }

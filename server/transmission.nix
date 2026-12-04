@@ -2,10 +2,10 @@
   # Define VPN network namespace
   vpnNamespaces.mullvad = {
     enable = true;
-    wireguardConfigFile = /. + "/root/mullvad.conf";
-    accessibleFrom = [
+    wireguardConfigFile = "/root/mullvad.conf";
+    allowedIngress = [
       # LAN
-      "192.168.0.0/24"
+      "192.168.31.0/24"
       # Tailnet
       "100.0.0.0/8"
     ];
@@ -13,11 +13,6 @@
       # Make transmission webUI accessible from outside the NS
       { from = 9091; to = 9091; protocol = "tcp"; }
     ];
-    # FIXME: Needed?
-    #openVPNPorts = [{
-    #  port = 443;
-    #  protocol = "both";
-    #}];
   };
 
   # Add systemd service to VPN network namespace

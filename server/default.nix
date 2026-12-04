@@ -1,4 +1,4 @@
-{ pkgs, home-manager, ... }: {
+{ pkgs, ... }: {
 
   imports = [
     ../common/tailscale.nix
@@ -48,7 +48,6 @@
 
   networking.firewall.enable = true;
   networking.firewall.allowPing = true;
-  networking.firewall.allowedTCPPorts = [ 8384 ];
 
   # Imperative containers
   virtualisation.incus.enable = true;

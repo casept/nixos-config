@@ -1,4 +1,4 @@
-{ lib, pkgs, nixos-hardware, ... }:
+{ lib, ... }:
 
 {
 
@@ -6,7 +6,6 @@
 
   boot.initrd.availableKernelModules =
     [ "xhci_pci" "ehci_pci" "ahci" "sd_mod" "sdhci_pci" ];
-  boot.initrd.kernelModules = [ "dm-snapshot" ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
@@ -22,7 +21,6 @@
   # Fingerprint scanner
   services.fprintd.enable = true;
   security.pam.services.login.fprintAuth = true;
-  security.pam.services.xscreensaver.fprintAuth = true;
 
   # Bluetooth
   hardware.bluetooth.enable = true;

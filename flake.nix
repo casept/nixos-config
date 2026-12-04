@@ -3,7 +3,6 @@
 
   inputs = {
     # Used by the core system config
-    # TODO: Switch to nixos-26.11 once out
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
@@ -14,27 +13,17 @@
     };
     # TODO: Switch back once all machines are merged
     nixos-hardware.url = "github:casept/nixos-hardware";
-    # Used by the dev shell
-    flake-utils.url = "github:numtide/flake-utils";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     impermanence = {
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "";
       inputs.home-manager.follows = "";
     };
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      flake = false;
-    };
 
     # Used by home-manager
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    comma = {
-      url = "github:Shopify/comma";
-      flake = false;
     };
   };
 
@@ -44,7 +33,6 @@
     , nixpkgs-unstable
     , nixos-hardware
     , home-manager
-    , comma
     , nix-flatpak
     , impermanence
     , vpn-confinement
@@ -86,7 +74,7 @@
               nix-flatpak.nixosModules.nix-flatpak
 
               (import ./boxes/laptop.nix {
-                inherit pkgs lib comma nixpkgs nixpkgs-unstable nixos-hardware
+                inherit pkgs lib nixpkgs nixpkgs-unstable nixos-hardware
                   home-manager;
               })
               (import ./common/flake-conf.nix {
@@ -96,11 +84,9 @@
             nixpkgs.overlays = [ overlay-unstable ];
             nixpkgs.config.allowUnfree = true;
             nixpkgs.config.allowBroken = true;
-            nixpkgs.config.pipewire = true; # Needed for waybar PA widget
             # Let 'nixos-version --json' know about the Git revision of this flake.
             system.configurationRevision =
               nixpkgs.lib.mkIf (self ? rev) self.rev;
-            nix.registry.nixpkgs.flake = nixpkgs;
           })
         ];
       };
@@ -117,7 +103,7 @@
               nix-flatpak.nixosModules.nix-flatpak
 
               (import ./boxes/komarik.nix {
-                inherit pkgs lib comma nixpkgs nixpkgs-unstable nixos-hardware
+                inherit pkgs lib nixpkgs nixpkgs-unstable nixos-hardware
                   home-manager;
               })
               (import ./common/flake-conf.nix {
@@ -127,11 +113,9 @@
             nixpkgs.overlays = [ overlay-unstable ];
             nixpkgs.config.allowUnfree = true;
             nixpkgs.config.allowBroken = true;
-            nixpkgs.config.pipewire = true; # Needed for waybar PA widget
             # Let 'nixos-version --json' know about the Git revision of this flake.
             system.configurationRevision =
               nixpkgs.lib.mkIf (self ? rev) self.rev;
-            nix.registry.nixpkgs.flake = nixpkgs;
           })
         ];
       };
@@ -147,7 +131,7 @@
               nix-flatpak.nixosModules.nix-flatpak
 
               (import ./boxes/clobus.nix {
-                inherit pkgs lib comma nixpkgs nixpkgs-unstable nixos-hardware
+                inherit pkgs lib nixpkgs nixpkgs-unstable nixos-hardware
                   home-manager;
               })
               (import ./common/flake-conf.nix {
@@ -157,11 +141,9 @@
             nixpkgs.overlays = [ overlay-unstable ];
             nixpkgs.config.allowUnfree = true;
             nixpkgs.config.allowBroken = true;
-            nixpkgs.config.pipewire = true; # Needed for waybar PA widget
             # Let 'nixos-version --json' know about the Git revision of this flake.
             system.configurationRevision =
               nixpkgs.lib.mkIf (self ? rev) self.rev;
-            nix.registry.nixpkgs.flake = nixpkgs;
           })
         ];
       };
@@ -176,7 +158,7 @@
           ({ lib, pkgs, ... }: {
             imports = [
               (import ./boxes/fakepi.nix {
-                inherit pkgs lib comma nixpkgs nixpkgs-unstable nixos-hardware
+                inherit pkgs lib nixpkgs nixpkgs-unstable nixos-hardware
                   ;
               })
               (import ./common/flake-conf.nix {
@@ -189,7 +171,6 @@
             # Let 'nixos-version --json' know about the Git revision of this flake.
             system.configurationRevision =
               nixpkgs.lib.mkIf (self ? rev) self.rev;
-            nix.registry.nixpkgs.flake = nixpkgs;
           })
         ];
       };
