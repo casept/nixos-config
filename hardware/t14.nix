@@ -1,8 +1,9 @@
-{ lib, ... }:
+{ pkgs, lib, ... }:
 
 {
 
   hardware.enableRedistributableFirmware = lib.mkDefault true;
+  hardware.firmware = [ (pkgs.callPackage ../pkgs/renesas-usb-fw { }) ];
 
   boot.initrd.availableKernelModules =
     [ "xhci_pci" "ehci_pci" "ahci" "sd_mod" "sdhci_pci" ];
