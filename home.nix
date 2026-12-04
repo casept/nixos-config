@@ -1,5 +1,13 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   programs.home-manager.enable = true;
+
+  programs.git = {
+    enable = true;
+    maintenance = {
+      enable = true;
+      repositories = [ "${config.home.homeDirectory}/dotfiles" ];
+    };
+  };
 
   home.username = "casept";
   home.homeDirectory = "/home/casept";
