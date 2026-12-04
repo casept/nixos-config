@@ -347,7 +347,7 @@ in
       ReadWritePaths = [
         "%t"
         "-%h/.config/wireplumber"
-        "%h/.local/state/wireplumber"
+        "-%h/.local/state/wireplumber"
       ];
     };
 
