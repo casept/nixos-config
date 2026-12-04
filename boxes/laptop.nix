@@ -83,6 +83,11 @@
     ];
   };
 
+  systemd.services.libvirtd = {
+    after = [ "persist-persist-var-lib-systemd-credential.secret.service" ];
+    wants = [ "persist-persist-var-lib-systemd-credential.secret.service" ];
+  };
+
   users.mutableUsers = false;
   users.users.root.hashedPassword = "!";
   users.users.casept.hashedPasswordFile = "/persist/passwords/casept";
