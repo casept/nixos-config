@@ -27,6 +27,19 @@
   # Networking
   networking.networkmanager.enable = true;
 
+  systemd.user.services.tailscale-systray = {
+    description = "Tailscale System Tray";
+    documentation = [ "https://tailscale.com/kb/1597/linux-systray" ];
+    requires = [ "dbus.service" ];
+    after = [ "dbus.service" ];
+    partOf = [ "default.target" ];
+    wantedBy = [ "default.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.tailscale}/bin/tailscale systray";
+    };
+  };
+
   # Enable talking to a U2F dongle
   services.udev.extraRules = ''
     ATTRS{idVendor}=="2ccf", ATTRS{idProduct}=="0854", MODE="0660"
