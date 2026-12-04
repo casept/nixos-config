@@ -82,6 +82,7 @@
     shell = pkgs.zsh;
     isNormalUser = true;
     extraGroups = [
+      "dialout"
       "wheel"
       "lp"
       "scanner"
