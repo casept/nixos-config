@@ -19,8 +19,6 @@
     ./steam.nix
   ];
 
-  services.mullvad-vpn.enable = true;
-
   # Allow running dynamically-linked binaries for FHS Linux
   programs.nix-ld.enable = true;
 
@@ -57,8 +55,6 @@
     resticprofile
     mosh
     sshuttle
-    # The service doesn't put the client into PATH
-    mullvad-vpn
   ];
 
   # Enable zsh properly

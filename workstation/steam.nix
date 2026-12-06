@@ -110,7 +110,6 @@
         ''--tmpfs /.host-etc/nixos''
         ''--tmpfs /.host-etc/ssh''
         ''--tmpfs /.host-etc/NetworkManager/system-connections''
-        ''--tmpfs /.host-etc/mullvad-vpn''
 
         ''--remount-ro /nix''
         ''--remount-ro /sys''
