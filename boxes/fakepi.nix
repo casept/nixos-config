@@ -8,6 +8,8 @@
   networking.hostName = "fakepi";
   networking.hostId = "7c4ead44";
 
+  boot.tmp.useTmpfs = true;
+
   fileSystems."/" = {
     device = "zroot/root";
     fsType = "zfs";
