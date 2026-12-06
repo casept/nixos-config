@@ -15,6 +15,8 @@
   users.users.casept.subUidRanges = lib.mkForce [{ startUid = 524288; count = 65536; }];
   users.users.casept.subGidRanges = lib.mkForce [{ startGid = 524288; count = 65536; }];
 
+  boot.tmp.useTmpfs = true;
+
   # See https://grahamc.com/blog/erase-your-darlings for rationale behind this setup
 
   # / is wiped on every boot to keep unmanaged state under control
