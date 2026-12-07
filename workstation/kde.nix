@@ -110,10 +110,27 @@ let
       ];
     } // extra;
   };
+
+  # Breeze SDDM theme with custom background
+  sddm-breeze-wallpaper = pkgs.runCommand "sddm-breeze-wallpaper" { } ''
+    themeDir=$out/share/sddm/themes/breeze-wallpaper
+    mkdir -p $themeDir
+    cp -r --no-preserve=mode ${pkgs.kdePackages.plasma-desktop}/share/sddm/themes/breeze/. $themeDir/
+    chmod -R u+w $themeDir
+    sed -i "s|^background=.*|background=${../wallpaper.jpg}|" $themeDir/theme.conf
+  '';
 in
 {
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+    theme = "${sddm-breeze-wallpaper}/share/sddm/themes/breeze-wallpaper";
+    # Only set automatically when theme == "breeze", keep the cursor as before
+    settings.Theme = {
+      CursorTheme = "breeze_cursors";
+      CursorSize = 24;
+    };
+  };
   services.desktopManager.plasma6.enable = true;
 
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
