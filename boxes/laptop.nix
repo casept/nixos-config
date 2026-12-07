@@ -77,6 +77,7 @@
       { directory = "/var/lib/containers"; mode = "0700"; }
       "/var/lib/libvirt"
       "/var/lib/flatpak"
+      "/var/lib/AccountsService"
       { directory = "/var/lib/tailscale"; mode = "0700"; }
     ];
     files = [
