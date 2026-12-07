@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     # TODO: Switch back once all machines are merged
-    nixos-hardware.url = "github:casept/nixos-hardware";
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     impermanence = {
       url = "github:nix-community/impermanence";
