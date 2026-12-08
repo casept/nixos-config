@@ -19,10 +19,6 @@
   # Enable touchpad support.
   services.libinput.enable = true;
 
-  # Fingerprint scanner
-  services.fprintd.enable = true;
-  security.pam.services.login.fprintAuth = true;
-
   # Bluetooth
   hardware.bluetooth.enable = true;
 
