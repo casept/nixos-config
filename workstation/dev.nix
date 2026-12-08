@@ -28,10 +28,6 @@ in
     unstable.delve
     unstable.gotests
     unstable.impl
-    # Rust
-    unstable.cargo
-    unstable.cargo-geiger
-    unstable.cargo-fuzz
     # Python
     python3
     android-tools
