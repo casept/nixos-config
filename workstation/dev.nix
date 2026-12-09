@@ -12,6 +12,8 @@ in
   services.udev.extraRules = ''
     ATTRS{idVendor}=="2ca3", MODE="0660", GROUP="wheel"
     ATTRS{idVendor}=="0403", MODE="0660", GROUP="wheel"
+    # Pico Technology scopes/loggers (PicoScope, PicoLog, TC-08, DrDAQ, ...)
+    ATTRS{idVendor}=="0ce9", MODE="0660", GROUP="wheel"
   '';
 
   environment.systemPackages = with pkgs; [
