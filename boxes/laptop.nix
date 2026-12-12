@@ -118,6 +118,12 @@
   services.zfs.trim.enable = true;
   systemd.services.zpool-trim.unitConfig.ConditionACPower = true;
 
+  # Prevent ARC from growing to all of RAM
+  boot.extraModprobeConfig = ''
+    options zfs zfs_arc_max=8589934592
+    options zfs zfs_arc_min=1073741824
+  '';
+
   zramSwap = {
     enable = true;
     memoryPercent = 100;
