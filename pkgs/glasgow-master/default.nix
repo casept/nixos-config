@@ -9,13 +9,13 @@
 let
   pyccobs = python3Packages.buildPythonPackage {
     pname = "pyccobs";
-    version = "0.1.1";
+    version = "0.1.4";
     pyproject = true;
 
     src = fetchPypi {
       pname = "pyccobs";
-      version = "0.1.1";
-      hash = "sha256-uLXua5SNY0ySCQnjyDZvJtlPw5O30tezJn1fmwdZomw=";
+      version = "0.1.4";
+      hash = "sha256-7AkBLFknsGlbk822hclMQKGcdKr59jRNoSu776PPLnU=";
     };
 
     nativeBuildInputs = [ cmake ];
@@ -29,9 +29,9 @@ let
     };
   };
 
-  rev = "14979497d677571d244fc258e7b3708ad355733d";
+  rev = "aa2881541eb9c0172e956a607dc7831fcc293cb2";
   shortRev = builtins.substring 0 7 rev;
-  version = "0-unstable-2026-12-03";
+  version = "0-unstable-2026-12-11";
   pdmVersion = "0.1.dev0+g${shortRev}";
 
   glasgowDeps = [ pyccobs ] ++ (with python3Packages; [
@@ -57,7 +57,7 @@ glasgow.overrideAttrs (old: {
     owner = "GlasgowEmbedded";
     repo = "glasgow";
     inherit rev;
-    hash = "sha256-Re/8LrrUBUn0id9nSnz2cLJuUKWMhmdwt/C3xoeUz28=";
+    hash = "sha256-ue6tp9HIUD2WSq7L+Yw57TazryV40b0WokAvHExeQ6s=";
   };
 
   # The original preBuild compiles FX2 firmware to verify it matches the
