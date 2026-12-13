@@ -5,13 +5,13 @@
 stdenv.mkDerivation {
   pname = "openhmd";
   # No release since 0.3.0 (2020); master has much better CV1 support.
-  version = "0.3.0-unstable-2025-01-13";
+  version = "0.3.0-unstable-2026-11-05";
 
   src = fetchFromGitHub {
     owner = "OpenHMD";
     repo = "OpenHMD";
-    rev = "85075b0c7e3c723ded2577edb79d00ee11aac339";
-    hash = "sha256-TEnSewAiDZ8XtqpXqTpKz3IAP8C/zrAY0owXaSrv16g=";
+    rev = "1c33bad276d84b71a309fc0637187bd3070441c4";
+    hash = "sha256-eW2A5ysZ03wylTBEGZBzzDFi06jS9b8+TXrnL450XHg=";
   };
 
   nativeBuildInputs = [ cmake pkg-config ];
