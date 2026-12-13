@@ -32,7 +32,9 @@ in
     unstable.impl
     # Python
     python3
+
     android-tools
     glasgow-master
+    (pkgs.callPackage ../pkgs/flexbv-free { })
   ];
 }
