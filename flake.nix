@@ -6,7 +6,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
-    opencode.url = "github:anomalyco/opencode/bf544cd419c5f17535c0d5af929f7ecd41188320";
+    opencode.url = "github:anomalyco/opencode/ece34bda32d2bc227f7c33ee005dfc3870e15cf1";
     hister = {
       url = "github:asciimoo/hister";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -47,7 +47,7 @@
         let
           pkg = opencode.packages.${system}.opencode;
           node_modules = pkg.node_modules.override {
-            hash = "sha256-Lk3dNKEm/iJ011b0gK2iIBxIUW/QEIALb9LHX49WUI0=";
+            hash = "sha256-WBSFlY7poVXqwP9fxeKhN56FlbTavayDx1Fmwv59hdU=";
           };
         in
         pkg.override { inherit node_modules; };
