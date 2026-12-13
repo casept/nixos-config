@@ -1,13 +1,13 @@
 { lib, nix-update-script, buildNpmPackage, fetchFromCodeberg, nodejs_22, kdePackages, zip }:
 buildNpmPackage (finalAttrs: {
   pname = "krohnkite";
-  version = "0.9.11.1-unstable-2026-12-01";
+  version = "0.9.11.1-unstable-2026-12-04";
 
   src = fetchFromCodeberg {
     owner = "anametologin";
     repo = "Krohnkite";
-    rev = "99a9c98fdfd563f2931d8d3dcba97b7b81d85b46";
-    hash = "sha256-ZUVD097m9CgMPKRMZlxGaPGrnvtBKRN0ZycXil9goGA=";
+    rev = "4d8711639571ca001008c262bea6e982c8076877";
+    hash = "sha256-YlVdRyP0jqIn8xG/+YdzTE7I7C78NzfiCXqfRb9QtEc=";
   };
 
   npmDepsHash = "sha256-KurScPcdLUcNe/czL9QIxjPLmkeyHUDckHrMGDVFH1s=";
@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
     # Override PROJECT_VER and PROJECT_REV because we don't have .git
     make \
       KWINPKG_FILE=krohnkite.kwinscript \
-      PROJECT_REV=99a9c98 \
+      PROJECT_REV=4d87116 \
       PROJECT_VER=${finalAttrs.version} \
       krohnkite.kwinscript
     kpackagetool6 --type=KWin/Script --install=krohnkite.kwinscript --packageroot=$out/share/kwin/scripts
