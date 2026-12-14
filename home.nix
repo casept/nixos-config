@@ -101,8 +101,8 @@
     unstable.github-cli
     unstable.gitlab-ci-local
 
-    # Reverse engineering. See pkgs/ghidra-wrapped for the PyGhidra wrapper.
     (unstable.callPackage ./pkgs/ghidra-wrapped { })
+    (unstable.callPackage ./pkgs/radare2-r2ghidra { radare2 = unstable.radare2; })
     unstable.binwalk
 
     # Nix-specific tools
