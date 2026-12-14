@@ -54,23 +54,9 @@ let
     ];
     IPAddressDeny = "any";
 
-    ProtectSystem = "strict";
-    # Mount dirs
-    ReadWritePaths = [
-      "/run"
-      "/var/lib/udisks2"
-      "-/media"
-    ];
-    ProtectHome = "read-only";
-
-    PrivateTmp = true;
-    ProtectProc = "invisible";
+    # What we can set without breaking mounting by putting in it's own mount namespace
     ProtectClock = true;
-    ProtectControlGroups = true;
     ProtectHostname = true;
-    ProtectKernelLogs = true;
-    ProtectKernelModules = true;
-    ProtectKernelTunables = true;
     RestrictNamespaces = true;
     RestrictRealtime = true;
     RestrictSUIDSGID = true;
@@ -98,6 +84,10 @@ in
           return polkit.Result.NOT_HANDLED;
 
         var exempt = [
+          # For portable storage
+          "org.freedesktop.udisks2.filesystem-mount",
+          "org.freedesktop.udisks2.eject-media",
+          "org.freedesktop.udisks2.power-off-drive",
           "org.freedesktop.udisks2.ata-check-power",
           "org.freedesktop.udisks2.ata-smart-update",
           "org.freedesktop.udisks2.ata-standby",
