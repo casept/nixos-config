@@ -13,7 +13,17 @@ let
           repo = "linux-hardened";
           tag = "v${version}";
         };
-        kernelPatches = [ ];
+        kernelPatches = [
+          {
+            # linux-hardened loads x86_64 PIE executables at 4GB + mmap
+            # randomization, which lands them in userspace ASan's shadow
+            # memory regions and makes every ASan binary abort at startup.
+            # Restore mainline's 2/3-of-address-space base, as mainline did
+            # itself after 4.12 broke ASan the same way.
+            name = "asan-compatible-elf-et-dyn-base";
+            patch = ./asan-compatible-elf-et-dyn-base.patch;
+          }
+        ];
         structuredExtraConfig = with lib.kernel; {
           # Perform additional validation of commonly targeted structures.
           DEBUG_NOTIFIERS = yes;
